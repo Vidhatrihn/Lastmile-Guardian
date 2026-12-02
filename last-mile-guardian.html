@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Last-Mile Guardian - Women Only</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui,-apple-system,sans-serif}
+body{background:#FFF5F7;color:#1A1A1A;max-width:430px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:90px}
+.top{padding:16px 18px 10px;display:flex;justify-content:space-between;align-items:center;background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.logo{font-weight:900;font-size:18px;line-height:1}.logo span{color:#E91E63;font-size:11px;display:block;letter-spacing:1px}
+.badge{background:#FCE4EC;color:#C2185B;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.hero{margin:14px 16px;background:linear-gradient(135deg,#880E4F,#E91E63);color:#fff;border-radius:20px;padding:18px}
+.hero h1{font-size:22px;line-height:1.2}.hero p{font-size:13px;opacity:.9;margin-top:6px}
+.scoreRow{display:flex;gap:10px;margin-top:14px}.score{background:rgba(255,255,255,.18);flex:1;border-radius:14px;padding:10px;text-align:center}.score b{font-size:20px;display:block}.score small{font-size:11px;opacity:.9}
+.card{margin:12px 16px;background:#fff;border-radius:18px;padding:16px;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.card h3{font-size:15px;margin-bottom:4px}.card p{font-size:12.5px;color:#666;line-height:1.5}
+input,select{width:100%;padding:12px;border:1.5px solid #eee;border-radius:12px;margin-top:8px;font-size:14px;outline:none}
+input:focus{border-color:#E91E63}
+.btn{width:100%;padding:13px;border:none;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;margin-top:10px}
+.btn-pink{background:#E91E63;color:#fff}.btn-dark{background:#1A1A1A;color:#fff}.btn-light{background:#FCE4EC;color:#C2185B}.btn-green{background:#00C853;color:#fff}
+.route{border:2px solid #eee;border-radius:14px;padding:12px;margin-top:10px;cursor:pointer}.route.active{border-color:#00C853;background:#F1F8E9}.route.bad.active{border-color:#FF1744;background:#FFEBEE}
+.routeTop{display:flex;justify-content:space-between;align-items:center}.pill{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800}.pill-green{background:#C8E6C9;color:#1B5E20}.pill-red{background:#FFCDD2;color:#B71C1C}
+.map{height:180px;border-radius:14px;background:#E8F5E9;position:relative;overflow:hidden;margin-top:10px;border:1px solid #ddd}
+.map::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49%,#ddd 50%,transparent 51%),linear-gradient(0deg,transparent 49%,#ddd 50%,transparent 51%);background-size:40px 40px;opacity:.4}
+.dot{position:absolute;width:14px;height:14px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.routeLine{position:absolute;left:20px;top:40px;width:75%;height:4px;background:#00C853;border-radius:10px;transform:rotate(18deg)}
+.routeLine2{position:absolute;left:20px;top:110px;width:75%;height:4px;background:#FF1744;border-radius:10px;transform:rotate(-8deg)}
+.pin{position:absolute;background:#fff;padding:5px 8px;border-radius:20px;font-size:11px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.guardian{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #f0f0f0}.avatar{width:42px;height:42px;border-radius:50%;background:#FCE4EC;display:flex;align-items:center;justify-content:center;font-size:20px}
+.sosBox{background:#1A1A1A;color:#fff;border-radius:18px;padding:18px;text-align:center}
+.sosBtn{width:110px;height:110px;border-radius:50%;background:#FF1744;color:#fff;border:6px solid #FF8A80;font-size:14px;font-weight:900;margin:14px auto;cursor:pointer;box-shadow:0 0 0 10px rgba(255,23,68,.15)}
+.sosBtn:active{transform:scale(.95)}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;display:flex;box-shadow:0 -2px 20px rgba(0,0,0,.08);padding:8px 0 12px;z-index:20}
+.tab{flex:1;text-align:center;font-size:11px;font-weight:700;color:#999;cursor:pointer}.tab.active{color:#E91E63}.tab span{font-size:22px;display:block}
+.hidden{display:none}
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#1A1A1A;color:#fff;padding:10px 16px;border-radius:30px;font-size:13px;z-index:50;display:none;white-space:nowrap}
+.checkin{border:2px solid #FF9800;background:#FFF3E0;border-radius:16px;padding:14px;text-align:center}
+.heat{height:120px;background:radial-gradient(circle at 30% 40%,#FF1744 0%,transparent 35%),radial-gradient(circle at 70% 60%,#FF9800 0%,transparent 40%),radial-gradient(circle at 50% 80%,#FFEB3B 0%,transparent 30%),#FFF3E0;border-radius:14px;position:relative}
+.kannada{font-size:12px;color:#888}
+</style>
+</head>
+<body>
+<div class="toast" id="toast">Alert sent</div>
+<div class="top"><div class="logo">LAST-MILE GUARDIAN<span>WOMEN ONLY • VERIFIED</span></div><div class="badge">Koramangala</div></div>
+
+<div id="tab-home">
+<div class="hero"><p style="font-size:11px;letter-spacing:1px">TONIGHT • 10:30 PM • KORAMANGALA</p><h1>Safer routes for women today.</h1><p>Verified women only. No strangers. No public location.</p><div class="scoreRow"><div class="score"><b>78/100</b><small>Koramangala Tonight</small></div><div class="score"><b>2</b><small>Women nearby</small></div><div class="score"><b>4.2 days</b><small>BESCOM fix time</small></div></div></div>
+<div class="card"><h3>Where are you going?</h3><input value="Indiranagar Metro Station"><input value="12th Main, Indiranagar"><select><option>Now • 10:30 PM</option><option>11:30 PM - Higher Risk</option><option>Tomorrow 8 AM - Safe</option></select><button class="btn btn-pink" onclick="showRoutes()">Find Safest Route →</button><div class="kannada">ಸುರಕ್ಷಿತ ಮಾರ್ಗವನ್ನು ಹುಡುಕಿ</div>
+<div id="routes" class="hidden">
+<div class="route active" onclick="selectRoute(this)"><div class="routeTop"><b>Safest Route</b><span class="pill pill-green">86 / 100 SAFE</span></div><p>18 mins • 1.4 km • Via 100 Ft Road • Well-lit, shops open</p></div>
+<div class="route bad" onclick="selectRoute(this)"><div class="routeTop"><b>Fastest Route</b><span class="pill pill-red">42 / 100 RISKY</span></div><p>14 mins • 1.1 km • Via Dark Lane • No lights, isolated</p></div>
+<div class="map"><div class="routeLine"></div><div class="routeLine2"></div><div class="dot" style="left:18px;top:28px;background:#E91E63"></div><div class="dot" style="right:22px;bottom:28px;background:#00C853"></div><div class="pin" style="left:110px;top:22px">24x7 Store</div><div class="pin" style="left:140px;top:95px">Police Booth 300m</div><div class="pin" style="left:30px;bottom:18px">Hospital 500m</div></div>
+<button class="btn btn-green" onclick="startGuardian()">Start Guardian Mode</button>
+<button class="btn btn-light" onclick="showToast('Safe Buddy found: Priya is walking same route!')">Find Safe Buddy - 2 women nearby</button>
+</div></div>
+<div class="card"><h3>Safe Buddy - Women Only</h3><p>Priya • Verified Woman • 400m away • Same route from Indiranagar Metro</p><button class="btn btn-light" onclick="showToast('Request sent to Priya - No number shared')">Request Walk Together</button></div>
+<div class="card"><h3>Auto / Cab Verify</h3><input placeholder="Enter Auto Number - KA 05 AB 1234"><button class="btn btn-dark" onclick="showToast('Auto verified • Trip shared to your circle')">Verify + Share Trip</button></div>
+</div>
+
+<div id="tab-guardian" class="hidden">
+<div class="card"><h3>Guardian Mode - LIVE</h3><p>Trip: Indiranagar Metro → Home • ETA 18 mins • Sharing with 2 Guardians</p><div class="map"><div class="dot" style="left:50%;top:50%;background:#E91E63;width:20px;height:20px"></div><div class="pin" style="left:20px;top:16px">Live • You are here</div></div><div style="margin-top:10px"><b>Live Location Shared With:</b></div><div class="guardian"><div class="avatar">👩</div><div><b>Amma</b><br><small style="color:green">Watching live</small></div></div><div class="guardian"><div class="avatar">👩‍🦰</div><div><b>Ananya - Friend</b><br><small style="color:green">Watching live</small></div></div><div id="checkinBox" class="checkin hidden" style="margin-top:12px"><b>You stopped for 2 mins</b><p>Are you okay?</p><button class="btn btn-green" onclick="hideCheckin()">Yes, I'm OK</button><button class="btn btn-pink" onclick="triggerSOS()">No, Send SOS</button></div><button class="btn btn-light" onclick="simulateStop()">Simulate: I Stopped / Off-Route</button><button class="btn btn-green" onclick="showToast('Reached Safely sent to Amma + Ananya')">I Reached Home Safely</button></div>
+<div class="card"><h3>Fake Call</h3><p>Need to exit? Trigger a fake call from Amma.</p><button class="btn btn-dark" onclick="showToast('Incoming Call: Amma... Ringing...')">Trigger Fake Call from Amma</button></div>
+</div>
+
+<div id="tab-sos" class="hidden">
+<div class="card sosBox"><h3>INSTANT SOS</h3><p style="color:#ccc">Hold button • Shake 3x • Say "Sahaya"</p><button class="sosBtn" onclick="triggerSOS()">HOLD<br>SOS</button><p style="font-size:12px">Sends location + route + live link to Guardians + Police</p><button class="btn btn-pink" onclick="triggerSOS()">Send SOS Now</button><button class="btn" style="background:#333;color:#fff" onclick="showToast('Silent SOS sent - Screen stays black')">Silent SOS - No Sound</button></div>
+<div class="card"><h3>Nearest Help - 1 Tap</h3><p><b>Indiranagar Police Station</b> • 450m • Open 24x7</p><button class="btn btn-dark" onclick="showToast('Calling 112... Location packet ready')">Call 112 - With Location Packet</button><button class="btn btn-light" onclick="showToast('Navigating to Police Booth - 300m')">Navigate to Police Booth</button><button class="btn btn-light" onclick="showToast('Navigating to Hospital - 500m')">Navigate to Hospital</button><div style="margin-top:12px;background:#FFF3E0;padding:12px;border-radius:12px;font-size:12px"><b>SOS Packet Ready:</b><br>Live location • Name + Photo • Route • Last 30 sec audio • Blood O+<br><b>Ready to forward to 112 / Hoysala</b></div></div>
+<div class="card"><h3>Evidence Vault (Private)</h3><p>Only on your phone. Helps file FIR in 5 mins.</p><button class="btn btn-light" onclick="showToast('Evidence Vault Downloaded - Private PDF')">Download Evidence PDF</button></div>
+</div>
+
+<div id="tab-report" class="hidden">
+<div class="card"><h3>Report Unsafe Spot - Women Only</h3><p>Photo + Voice • Anonymous • Verified Women Only</p><input placeholder="What happened? e.g. Broken streetlight"><button class="btn btn-pink" onclick="submitReport()">Submit Report → Auto Ticket to BESCOM</button><div id="reportDone" class="hidden" style="margin-top:10px;background:#E8F5E9;padding:12px;border-radius:12px;font-size:13px"><b>Report Submitted!</b><br>Ticket #BESCOM-2841 • Assigned to Koramangala PS - Beat 4<br>3 other women confirmed • Status: In Progress</div></div>
+<div class="card"><h3>Hotspot Heatmap - Koramangala</h3><div class="heat"><div class="pin" style="left:20px;top:20px">Broken Light - 5 reports</div><div class="pin" style="right:20px;bottom:20px">Dark Lane - 8 reports</div></div><p style="margin-top:10px"><b>Accountability Dashboard</b><br>BESCOM Avg Fix: 4.2 days • BBMP Avg Fix: 6.8 days<br>12 fixed this week</p></div>
+<div class="card"><h3>Police Dashboard Preview</h3><p>Live SOS alerts for Beat 4 • Red = No Response • Yellow = Off-Route</p><button class="btn btn-dark" onclick="showToast('Police Dashboard: 1 Live SOS - Priority RED')">Open Police Dashboard Demo</button></div>
+</div>
+
+<div id="tab-profile" class="hidden">
+<div class="card" style="text-align:center"><div class="avatar" style="width:70px;height:70px;font-size:32px;margin:0 auto">👩</div><h3 style="margin-top:10px">Priya Sharma • Verified Woman</h3><p>Koramangala, Bengaluru</p><p style="margin-top:10px;background:#E8F5E9;padding:10px;border-radius:10px">Privacy: Location never public • Trip auto-deletes in 24 hrs<br>Guardians: Amma, Ananya</p></div>
+<div class="card"><h3>Settings</h3><p>Language: English / Kannada<br>Voice SOS: ON - Help / Sahaya / Beda<br>Silent SOS: Shake 3x / Power 5x - ON<br>Medical: Blood O+ • Allergies None</p><button class="btn btn-light">Edit Trusted Circle</button></div>
+</div>
+
+<div class="tabs">
+<div class="tab active" onclick="switchTab('home',this)"><span>🏠</span>Home</div>
+<div class="tab" onclick="switchTab('guardian',this)"><span>🛡️</span>Guardian</div>
+<div class="tab" onclick="switchTab('sos',this)"><span>🚨</span>SOS</div>
+<div class="tab" onclick="switchTab('report',this)"><span>📍</span>Report</div>
+<div class="tab" onclick="switchTab('profile',this)"><span>👩</span>Profile</div>
+</div>
+
+<script>
+function switchTab(id,el){['home','guardian','sos','report','profile'].forEach(t=>document.getElementById('tab-'+t).classList.add('hidden'));document.getElementById('tab-'+id).classList.remove('hidden');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');window.scrollTo(0,0)}
+function showToast(m){let t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(()=>t.style.display='none',2800)}
+function showRoutes(){document.getElementById('routes').classList.remove('hidden');showToast('2 routes found - Safest recommended')}
+function selectRoute(el){document.querySelectorAll('.route').forEach(r=>r.classList.remove('active'));el.classList.add('active')}
+function startGuardian(){switchTab('guardian',document.querySelectorAll('.tab')[1]);showToast('Guardian Mode ON - Live shared with Amma')}
+function simulateStop(){document.getElementById('checkinBox').classList.remove('hidden');showToast('You stopped - Checking...')}
+function hideCheckin(){document.getElementById('checkinBox').classList.add('hidden');showToast('Glad you are safe')}
+function triggerSOS(){showToast('SOS SENT - Police + Amma alerted');setTimeout(()=>alert('DEMO: SOS Packet Sent\n\nTo: Amma, Ananya + Police Dashboard\nLocation: Indiranagar, 12th Main\nLive Link: guardian.app/live/priya\nMedical: O+ | Audio: 30 sec\nPolice: RED ALERT - Beat 4'),500)}
+function submitReport(){document.getElementById('reportDone').classList.remove('hidden');showToast('Report sent to BESCOM - Ticket #2841')}
+</script>
+</body>
+</html>
